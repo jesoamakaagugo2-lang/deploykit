@@ -9,3 +9,10 @@ Import this Git repository and select the branch containing index.html. Choose s
 
 ## Features
 Checklist, progress, local browser storage, text export and troubleshooting guidance. Do not enter credentials. Completion is not a guarantee of production readiness.
+
+## Developer Relations case study
+- [Live application](https://deploykit.brimble.app)
+- [GitHub-to-live technical tutorial](TUTORIAL.md)
+- [Brimble developer experience review](DEVELOPER-EXPERIENCE.md)
+
+Deployment and ten functional QA checks were confirmed by the author on 30 November 2026.

@@ -46,3 +46,18 @@ Browser storage is local to the browser and origin; it is not account synchroniz
 Deployment is a repeatable workflow: prepare, commit, configure, deploy and verify. Use DeployKit to track those steps, but remember that checklist completion alone does not guarantee production readiness.
 
 This is an independent educational demonstration, not official Brimble documentation. The application and article were prepared with AI assistance; account setup, deployment and functional testing were performed by the author. Exact dashboard configuration labels and screenshots have not been independently verified.
+
+## Repeat the checks after a change
+
+1. Run the [local tests](README.md#run-regression-tests) from the revision you intend to publish. Record the output of `git rev-parse HEAD`.
+2. Use a fresh browser profile for testing so reset cannot clear existing work. Select three tasks, refresh and verify 50%. Export the summary and check for three checked and three unchecked rows.
+3. Reset and select **Undo reset**. Confirm 50% returns. Reset again and refresh to confirm 0%.
+4. At 320 and 390 CSS pixels, tap tasks and expand the troubleshooting guide. Check for clipped labels or horizontal scrolling. Repeat with Tab, Space and Enter on desktop.
+5. After an approved release, compare the deployed page to the intended file from the repository root on Linux.
+
+```sh
+curl --fail --silent --show-error https://deploykit.brimble.app/ -o /tmp/deploykit-live.html
+sha256sum index.html /tmp/deploykit-live.html
+```
+
+Matching hashes confirm identical file contents. If they differ, inspect the HTML differences and check the deployed revision, cache and any hosting transformations. Record the deployment ID separately. See [release checks](docs/RELEASE.md).
